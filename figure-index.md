@@ -2,6 +2,12 @@
 
 図表は、安定したID、読み方、文章代替、出典、生成元を持たせる。
 
+## 索引の使い方（第3章の例）
+
+[F-03-01 Capability Evidence Trace](manuscript/03-capability-evidence.md#f-03-01-capability-evidence-trace)の図直後の段落は、図の文章代替として読める。Taskから成果物とその評価（Review Result）をたどり、複数の証拠がどの範囲の判断を支えるかを読む。図は判断の根拠を追跡するために使い、図だけで実務能力を認定しない。
+
+たとえば、合成ScenarioのAuthorization Checklistが残っていても、評価基準（Rubric）が不明なら、[T-03-01 Evidenceの四分類](manuscript/03-capability-evidence.md#t-03-01-evidenceの四分類)では「結論不能なEvidence」に当たる。評価記録には「合成ScenarioでのChecklist作成を確認した。Rubricが不明のため、内容が基準を満たすかは判断できない」と、確認できた範囲と限界を併記する。
+
 | ID | 図表 | 編集元 | 状態 |
 |---|---|---|---|
 | F-00-01 | Threat-Informed Decision Loopの全体Concept | `concept-map.md` | Draft |
