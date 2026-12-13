@@ -11,13 +11,13 @@
 | Attack Surface | Asset、Flow、Boundary、Exposure、Entry Pointの組合せとして、意図しない作用を受け得る面の集合 |
 | Business Asset | Business Outcomeに寄与し、停止、毀損、漏えい等が意思決定へ影響する業務上の価値または能力 |
 | Capability Judgment | 複数のEvidence itemを基に、Scope、Conditions、Reviewer、Limitations、Expiry、Reassessment Triggerを明示した限定的な能力判断 |
-| Collection Gap | 判断や検知に必要なEvent、Field、期間、完全性が不足している状態 |
+| Collection Gap | 観測の欠落。判断や検知に必要な事象の記録、項目、期間、完全性のうち何が不足し、そのために何が分からないかを示す |
 | Competency Area | NICE Componentsで関連する能力領域をまとめるGrouping。個人が有能であることの証明ではない |
 | CTI | サイバー脅威に関する情報を、特定の判断に使える分析へ変えたもの |
 | Data Owner | Dataの利用目的、分類、Access、保持、共有、廃棄の判断責任を持つ役割 |
 | Decision Requirement | 誰が、何を、いつまでに、どの程度の不確実性で判断するかを定義した問い |
 | Data Asset | 目的、Owner、分類、保持、共有条件を持ち、Business Outcomeまたは判断を支えるDataの集合 |
-| Evidence | 問いとの関係、取得条件、完全性、限界を説明できる観測記録 |
+| Evidence | 証拠。問いとの関係、取得条件、完全性、限界を説明できる観測記録。分析判断を書くときは、どの記録の何がその判断を支えるかを示す |
 | Evidence Manifest | EvidenceのID、実ByteのHash、生成元、Time zone、変換履歴、保持、限界を記録する目録。真実性や法的証拠能力の認定ではない |
 | Lab Safety State | ART-18の八状態による合成モデルの履歴。Safe / Unsafe / Inconclusiveの判定や実行許可とは別の軸 |
 | Evidence Requirement | 判断、Threat Hypothesis、ControlまたはGapを評価するために、最小十分条件と過剰収集禁止境界を定めたEvidenceへの問い |
@@ -29,16 +29,16 @@
 | Identity | Human、Workload、Service等を区別し、Authority、Privilege、Lifecycle、Trust sourceを追跡する主体表現 |
 | Knowledge State | `Unknown / Assumed / Confirmed / Not Applicable`で個別項目の分かっている範囲を表す状態。Model全体やControl assuranceとは分離する |
 | Misuse Case | Actor capability class、前提条件、影響対象、境界、結果、観測点を記録する悪用仮説。実行手順を含めない |
-| Negative Finding | 定義した範囲では該当事象を観測しなかったという結果。観測不能点がある場合、事象の不存在を意味しない |
+| Negative Finding | 対象・期間を定め、該当事象を観測できる記録を確認した範囲で「該当なし」とする結果。記録が欠けて観測できなかった範囲は別に示し、事象そのものが存在しなかったとは結論しない |
 | OSINT | 公開情報を合法かつ再現可能に収集・検証する活動 |
-| Provenance | 情報の由来、取得方法、時刻、変換履歴 |
+| Provenance | 情報の来歴。出典、取得方法、その後の変換履歴をたどれる記録。資料の版・公表日、事象を観測した時点、資料を取得した時点を区別する |
 | Reassessment | 時間、Scope、Source、Role、Technology、Rubricの変更または期限到来によって実施する後続Review |
 | Reassessment Trigger | 判断、仮説、コントロールを再評価する契機となる期限、変更、兆候、Incident、Source更新 |
 | Review Result | 一つのArtifact Evidenceを、宣言済みRubricとReviewer roleで評価した結果 |
 | Residual Risk | 対策、検知、移転、受容後にも残る不確実性と損失可能性 |
 | Responsible Disclosure | 脆弱性関連情報を、被害抑制、修正、利用者保護、関係者調整を考慮し、適切な窓口・時期・範囲で取り扱うこと |
 | Rules of Engagement | 許可されたSecurity engagementについて、対象、手法、時間、Data、停止、連絡、復旧、報告を実施可能な条件へ具体化した規則 |
-| Scope | 許可対象と対象外を、System、Tenant、Account、Environment、Data、Method、Time等の識別子で定義した境界 |
+| Scope | 許可対象と対象外を、System、Tenant、Account、Environment、Data、Method、Time等の識別子で定義した境界。判断の適用範囲を示すときは、証拠が支える対象・期間・条件を明記する |
 | Telemetry | 操作・状態・通信を観測するために収集するEvent、Log、Metric等 |
 | Threat Hypothesis | Asset、Flow、Boundary、Exposureへの影響を、成立条件、必要Evidence、代替説明とともに検証可能にした限定仮説 |
 | Threat Hunting | 既存Alertだけに依存せず、仮説に基づいて環境を探索する活動 |
@@ -46,7 +46,15 @@
 | Trust Boundary | Identity authority、Data ownership、Administrative control、Tenant、Third-party responsibility、Control Plane等のTrustまたは責任が変わる境界。Network Segmentは一つの候補にすぎない |
 | Control Plane | Identity、Policy、Configuration、Deployment等を通じてSystemの振る舞いを変更できる管理面 |
 | Work Role | NICE Frameworkにおける仕事のGrouping。Job titleまたは個人を意味しない |
-| 確信度 | 分析判断を支える証拠品質、整合性、情報ギャップ、代替仮説の強さに対する評価 |
+| 確信度 | Confidence。証拠の質と整合性、情報の欠落、代替仮説の強さを踏まえ、特定の分析判断がどれだけ裏付けられるかを「高・中・低」で示す。理由と、どんな情報があれば判断が変わるかを添える |
+
+## 証拠から意思決定へ
+
+[読者案内「学習記録」](manuscript/00-reading-guide.md#8-学習記録)のEvidence欄には観測した内容を、Judgment欄には証拠と仮定、代替説明を照らし合わせて導いた結論を書く。Confidence欄はその結論に対する確信度を示す。意思決定では、責任者がその結論と残る不確実性を踏まえ、期限までに方針を選ぶ。各段階の違いについては、[第1章「情報、観測、証拠、分析判断、意思決定」](manuscript/01-integrated-discipline.md#4-情報観測証拠分析判断意思決定)も参照してください。
+
+たとえば、架空の点検日誌で、午前分の原票はすべてそろい、どの原票にも訂正の記載がない。午後分は集計表の訂正欄が空欄で、元の原票を確認できない。「午前の原票に訂正の記載はなかった」までがNegative Findingである。午後は、原票にも記載がなかったのか、記載が集計に反映されなかったのかを区別できない。そのため、読み手は午前分についてだけ結論を採用し、終日分の根拠としてはこの集計表の採用を保留する。
+
+原票と集計表の来歴を確かめる観点は[第2章「4.3 Evidence」](manuscript/02-law-ethics-authorization.md#43-evidence)、観測範囲が不明なときの品質判断は[第3章「4.4 結論不能なEvidence」](manuscript/03-capability-evidence.md#44-結論不能なevidence)を参照する。
 
 ## 第5章の用語
 
